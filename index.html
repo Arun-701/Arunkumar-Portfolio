@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arunkumar N | Data Analyst &amp; Web Developer</title>
+  <meta name="description" content="Freelance Data Analyst and Web Developer based in Tamil Nadu, India. Power BI &amp; Excel dashboards, Python data cleaning, and fast business websites." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+    .hero-glow {
+      background:
+        radial-gradient(640px circle at 15% 10%, rgba(59, 130, 246, 0.16), transparent 60%),
+        radial-gradient(540px circle at 85% 20%, rgba(124, 58, 237, 0.18), transparent 60%);
+    }
+    .grid-bg {
+      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .page-view {
+      display: none;
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Mouse-follow spotlight glow on interactive cards */
+    .spotlight-card {
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(99, 102, 241, 0.16), transparent 65%);
+      z-index: 1;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card:hover {
+      transform: translateY(-4px);
+    }
+    /* Animated SVG cover elements on hover */
+    .cover-svg .svg-float {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .spotlight-card:hover .cover-svg .svg-float {
+      transform: translateY(-4px) scale(1.04);
+    }
+    .cover-svg .svg-bar {
+      transform-origin: bottom;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .spotlight-card:hover .cover-svg .svg-bar-1 { transform: scaleY(1.16); }
+    .spotlight-card:hover .cover-svg .svg-bar-2 { transform: scaleY(0.92); }
+    .spotlight-card:hover .cover-svg .svg-bar-3 { transform: scaleY(1.12); }
+    .spotlight-card:hover .cover-svg .svg-bar-4 { transform: scaleY(1.06); }
+    .cover-svg .svg-node {
+      transition: transform 0.4s ease, fill 0.3s ease;
+    }
+    .spotlight-card:hover .cover-svg .svg-node-accent {
+      transform: scale(1.14);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease-out;
+    }
+    .faq-item.open .faq-content {
+      max-height: 360px;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#070B14] dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 transition-colors duration-200">
+
+  <!-- Floating Pill Navigation Bar -->
+  <header class="sticky top-0 z-40 pt-3 px-3 sm:px-6 pointer-events-none">
+    <div class="pointer-events-auto max-w-5xl mx-auto rounded-full border border-slate-200/90 dark:border-slate-700/70 bg-white/90 dark:bg-[#0E1525]/90 backdrop-blur-xl shadow-lg shadow-slate-900/10 dark:shadow-black/35 px-3.5 sm:px-5 h-14 flex items-center justify-between gap-3">
+      <a href="#/" class="nav-route flex items-center gap-2.5 font-display font-extrabold tracking-tight text-slate-900 dark:text-white shrink-0" data-route="home">
+        <div class="relative w-8 h-8 rounded-full overflow-hidden ring-2 ring-indigo-500/40 bg-gradient-to-br from-blue-600 to-violet-600 flex items-center justify-center">
+          <img src="https://github.com/Arun-701.png" alt="Arunkumar N" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span class="hidden w-full h-full items-center justify-center text-xs font-extrabold text-white">AN</span>
+        </div>
+        <span class="text-xs sm:text-sm tracking-wider uppercase">Arunkumar N</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-xs font-bold tracking-wider uppercase" id="desktopNav">
+        <a href="#/" data-route="home" class="nav-link px-3.5 py-1.5 rounded-full transition-all">Home</a>
+        <a href="#/work" data-route="work" class="nav-link px-3.5 py-1.5 rounded-full transition-all">Work</a>
+        <a href="#/services" data-route="services" class="nav-link px-3.5 py-1.5 rounded-full transition-all">Services</a>
+        <a href="#/skills" data-route="skills" class="nav-link px-3.5 py-1.5 rounded-full transition-all">Skills</a>
+        <a href="#/about" data-route="about" class="nav-link px-3.5 py-1.5 rounded-full transition-all">About</a>
+        <a href="#/contact" data-route="contact" class="nav-link px-3.5 py-1.5 rounded-full transition-all">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="Toggle light or dark mode" class="w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+
+        <a href="#/contact" data-route="contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white text-xs font-bold tracking-wide uppercase transition-all shadow-md shadow-indigo-600/25">
+          Start a Project
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu" class="md:hidden w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="pointer-events-auto hidden md:hidden max-w-5xl mx-auto mt-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0E1525]/95 backdrop-blur-xl shadow-xl px-4 py-4 space-y-1.5">
+      <a href="#/" data-route="home" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+      <a href="#/work" data-route="work" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Work</a>
+      <a href="#/services" data-route="services" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Services</a>
+      <a href="#/skills" data-route="skills" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+      <a href="#/about" data-route="about" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+      <a href="#/contact" data-route="contact" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+      <div class="pt-2 flex flex-col gap-2">
+        <a href="#/contact" data-route="contact" class="mobile-nav-link w-full text-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white text-sm font-bold">Start a Project</a>
+        <a href="https://wa.me/917603800334?text=Hi%20Arunkumar%2C%20I%27d%20like%20to%20discuss%20a%20freelance%20project." target="_blank" rel="noopener noreferrer" class="w-full text-center px-4 py-2.5 rounded-xl border border-indigo-500/40 text-indigo-600 dark:text-indigo-400 text-sm font-semibold">WhatsApp Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="min-h-[calc(100vh-140px)]">
+
+    <!-- ==================== PAGE: HOME ==================== -->
+    <section id="page-home" class="page-view active">
+      <div class="relative overflow-hidden hero-glow grid-bg pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Hero Copy -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                Available for Freelance · Tamil Nadu, India
+              </div>
+
+              <div class="space-y-4">
+                <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+                  Interactive Dashboards &amp;
+                  <span class="bg-gradient-to-r from-blue-500 via-indigo-400 to-violet-400 bg-clip-text text-transparent">Fast Websites</span>
+                  Built to Convert.
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                  I'm <strong>Arunkumar N</strong> — helping businesses turn messy spreadsheets into live Power BI reports and launch responsive websites with ₹0 monthly hosting.
+                </p>
+              </div>
+
+              <!-- Primary CTAs -->
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-1">
+                <a href="#/contact" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-bold whitespace-nowrap shadow-lg shadow-indigo-950/20 hover:-translate-y-0.5 transition-all">
+                  Start a Project <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+                <a href="#/work" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-600/15 border border-indigo-500/35 text-indigo-700 dark:text-indigo-300 text-xs font-semibold whitespace-nowrap hover:bg-indigo-600/25 hover:-translate-y-0.5 transition-all">
+                  Explore Work
+                </a>
+                <button id="openChatHeroBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white dark:bg-[#0E1525] border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold whitespace-nowrap hover:border-violet-500 hover:-translate-y-0.5 transition-all">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-violet-500"></i>
+                  Ask AI Assistant
+                </button>
+                <button type="button" class="download-resume-btn inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-blue-600/10 border border-blue-500/35 text-blue-700 dark:text-blue-300 text-xs font-semibold whitespace-nowrap hover:bg-blue-600/20 hover:-translate-y-0.5 transition-all">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  Download Resume
+                </button>
+              </div>
+
+              <!-- Streamlined Instant Search -->
+              <div class="pt-1 max-w-lg">
+                <div class="relative">
+                  <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input id="siteSearchInput" type="text" placeholder="Search dashboards, websites, Python, Power BI..." class="w-full pl-10 pr-20 py-2.5 rounded-xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all" />
+                  <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">Clear</button>
+                </div>
+                <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <span>Quick filter:</span>
+                  <button type="button" class="search-chip px-2.5 py-1 rounded-md bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-colors" data-query="Power BI">Power BI</button>
+                  <button type="button" class="search-chip px-2.5 py-1 rounded-md bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-colors" data-query="Website">Website</button>
+                  <button type="button" class="search-chip px-2.5 py-1 rounded-md bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-colors" data-query="Python">Python</button>
+                  <button type="button" class="search-chip px-2.5 py-1 rounded-md bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-colors" data-query="Supabase">Supabase</button>
+                </div>
+                <div id="searchResultsBox" class="hidden mt-3 p-3 rounded-xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 shadow-2xl space-y-2">
+                  <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pb-1 border-b border-slate-100 dark:border-slate-800">
+                    <span id="searchResultsCount">0 matches</span>
+                    <span>Click to open</span>
+                  </div>
+                  <div id="searchResultsList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Hero: Live Interactive Sample Data Chart (Chart.js) -->
+            <div class="lg:col-span-6">
+              <div class="spotlight-card rounded-3xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 shadow-2xl shadow-indigo-950/20 overflow-hidden">
+                <!-- Interactive Top Bar -->
+                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0A101E] flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Live Interactive Sample Data</p>
+                    <p id="chartSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Hover any point to inspect metrics</p>
+                  </div>
+                  <div class="inline-flex rounded-xl bg-slate-200/70 dark:bg-slate-900 p-0.5 text-[11px] font-bold border border-slate-300/60 dark:border-slate-800">
+                    <button type="button" class="chart-tab px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 text-white shadow-sm" data-mode="sales">Sales BI</button>
+                    <button type="button" class="chart-tab px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400" data-mode="category">Categories</button>
+                    <button type="button" class="chart-tab px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400" data-mode="web">Web Speed</button>
+                  </div>
+                </div>
+
+                <!-- Live KPI Row -->
+                <div class="grid grid-cols-3 gap-3 px-5 pt-5">
+                  <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0A101E] border border-slate-200/80 dark:border-slate-800">
+                    <p id="kpiLabel1" class="text-[11px] text-slate-500 dark:text-slate-400">Revenue</p>
+                    <p id="kpiVal1" class="font-mono text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">₹2.45L</p>
+                    <p id="kpiSub1" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400">+18.4% MoM</p>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0A101E] border border-slate-200/80 dark:border-slate-800">
+                    <p id="kpiLabel2" class="text-[11px] text-slate-500 dark:text-slate-400">Profit Margin</p>
+                    <p id="kpiVal2" class="font-mono text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">21.6%</p>
+                    <p id="kpiSub2" class="text-[11px] font-semibold text-violet-600 dark:text-violet-400">+2.8 pts</p>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#0A101E] border border-slate-200/80 dark:border-slate-800">
+                    <p id="kpiLabel3" class="text-[11px] text-slate-500 dark:text-slate-400">Orders</p>
+                    <p id="kpiVal3" class="font-mono text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">1,284</p>
+                    <p id="kpiSub3" class="text-[11px] font-semibold text-sky-600 dark:text-sky-400">4 Regions</p>
+                  </div>
+                </div>
+
+                <!-- Real Chart.js Canvas -->
+                <div class="px-5 py-4">
+                  <div class="relative h-56 w-full">
+                    <canvas id="heroLiveChart"></canvas>
+                  </div>
+                </div>
+
+                <!-- Interactive Footer Hint -->
+                <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0A101E] flex items-center justify-between gap-2 text-xs">
+                  <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-indigo-500"></i>
+                    Interactive Chart.js sample · built for real client datasets
+                  </span>
+                  <a href="#/work" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">Projects →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Stack Strip -->
+      <div class="border-b border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-[#0A0F1C] py-3.5 overflow-hidden">
+        <div class="animate-marquee flex items-center gap-5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Python</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">SQL</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Power BI</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Excel &amp; Power Query</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">HTML5 &amp; CSS3</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">JavaScript</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">React</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Supabase</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Netlify</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">SAP Data &amp; Analytics</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">AWS Cloud</span>
+          <!-- Seamless loop duplicate -->
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Python</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">SQL</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Power BI</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Excel &amp; Power Query</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">HTML5 &amp; CSS3</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">JavaScript</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">React</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Supabase</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Netlify</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">SAP Data &amp; Analytics</span>
+          <span class="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">AWS Cloud</span>
+        </div>
+      </div>
+
+      <!-- Home Featured Work Preview -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-indigo-500">Selected Work</p>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Featured Projects</h2>
+          </div>
+          <a href="#/work" class="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+            View All 4 Projects <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+        <div id="homeFeaturedGrid" class="grid md:grid-cols-2 gap-6"></div>
+      </div>
+
+      <!-- Home Services Teaser -->
+      <div class="border-y border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0A0F1C] py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-blue-500">What I Do</p>
+              <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Data &amp; Web Services</h2>
+            </div>
+            <a href="#/services" class="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+              See Full Pricing &amp; Process <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="homeServicesStrip"></div>
+        </div>
+      </div>
+
+      <!-- Before / After & Bottom CTA -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-12">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="spotlight-card rounded-2xl bg-rose-500/5 border border-rose-500/20 p-6 sm:p-7">
+            <p class="text-xs font-bold uppercase tracking-wider text-rose-400 mb-4">Before Working Together</p>
+            <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2.5"><i data-lucide="x-circle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i> Sales and customer records scattered across messy Excel sheets</li>
+              <li class="flex items-start gap-2.5"><i data-lucide="x-circle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i> Spending hours building the same manual reports every week</li>
+              <li class="flex items-start gap-2.5"><i data-lucide="x-circle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i> No business website—or an outdated page that breaks on mobile</li>
+            </ul>
+          </div>
+          <div class="spotlight-card rounded-2xl bg-indigo-500/5 border border-indigo-500/25 p-6 sm:p-7">
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-4">After Delivery</p>
+            <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i> Clean, interactive Power BI or Excel KPI dashboards in one click</li>
+              <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i> Fast, mobile-first website deployed free on Netlify with HTTPS</li>
+              <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i> Direct WhatsApp and email leads landing straight in your inbox</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-gradient-to-r from-blue-600/15 via-indigo-600/15 to-violet-600/15 border border-indigo-500/30 p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-xl">
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Have a Dataset or Website Idea?</h3>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">Tell me what you need and get a fixed quote and timeline within 24 hours.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="#/contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white text-sm font-bold transition-all shadow-lg shadow-indigo-600/25">
+              Start a Project <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <a href="https://wa.me/917603800334?text=Hi%20Arunkumar%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-[#0E1525] border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:border-indigo-500 transition-colors">
+              WhatsApp Me
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: WORK ==================== -->
+    <section id="page-work" class="page-view">
+      <div class="hero-glow border-b border-slate-200/80 dark:border-slate-800/80 py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-indigo-500">Portfolio</p>
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Selected Work &amp; Case Studies</h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+              Dashboards, exploratory Python pipelines, and live deployed web apps. Hover cards for interactive previews or click to open the full case study.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="projectFilters">
+            <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-blue-600 to-violet-600 text-white transition-all" data-filter="all">All (4)</button>
+            <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-all" data-filter="data">Data Analysis</button>
+            <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-all" data-filter="web">Web Development</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+        <div id="projectsGrid" class="grid md:grid-cols-2 gap-7"></div>
+
+        <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          <div class="flex items-start sm:items-center gap-2.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5 sm:mt-0"></i>
+            <span><strong>Proof over promises:</strong> No fabricated client logos or invented testimonials. Every project links directly to public code or live deployments.</span>
+          </div>
+          <a href="https://github.com/Arun-701" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">GitHub / Arun-701 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: CASE STUDY DETAIL ==================== -->
+    <section id="page-project" class="page-view">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8" id="caseStudyContainer"></div>
+    </section>
+
+    <!-- ==================== PAGE: SERVICES ==================== -->
+    <section id="page-services" class="page-view">
+      <div class="hero-glow border-b border-slate-200/80 dark:border-slate-800/80 py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-indigo-500">Services &amp; Pricing</p>
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Clear Packages. Fixed Quotes.</h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+              Transparent starting prices for Indian and international clients. Switch currency anytime.
+            </p>
+          </div>
+          <div class="inline-flex items-center rounded-full bg-slate-200/70 dark:bg-[#0E1525] p-1 border border-slate-300/60 dark:border-slate-800 self-start sm:self-auto">
+            <button type="button" class="currency-btn px-4 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-blue-600 to-violet-600 text-white shadow-sm" data-currency="INR">₹ INR</button>
+            <button type="button" class="currency-btn px-4 py-1.5 rounded-full text-xs font-bold text-slate-600 dark:text-slate-400" data-currency="USD">$ USD</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-16">
+        <div id="servicesGrid" class="grid md:grid-cols-2 gap-6"></div>
+
+        <!-- 6-Step Client Process -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-500">How I Work</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1 mb-6">6-Step Delivery Pipeline</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="spotlight-card p-5 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800">
+              <span class="font-mono text-xs font-bold text-indigo-500">01</span>
+              <h3 class="text-base font-bold mt-1.5">Understand Your Goal</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">A free 15-minute call or WhatsApp chat to align on the exact problem.</p>
+            </div>
+            <div class="spotlight-card p-5 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800">
+              <span class="font-mono text-xs font-bold text-indigo-500">02</span>
+              <h3 class="text-base font-bold mt-1.5">Fixed Quote &amp; Timeline</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Clear deliverables, total price, and delivery date confirmed upfront.</p>
+            </div>
+            <div class="spotlight-card p-5 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800">
+              <span class="font-mono text-xs font-bold text-indigo-500">03</span>
+              <h3 class="text-base font-bold mt-1.5">Data / Content Setup</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">You share your CSV/Excel files or business info; I clean and structure them.</p>
+            </div>
+            <div class="spotlight-card p-5 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800">
+              <span class="font-mono text-xs font-bold text-indigo-500">04</span>
+              <h3 class="text-base font-bold mt-1.5">Build &amp; Analyze</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Dashboard creation, Python analysis, or responsive website development.</p>
+            </div>
+            <div class="spotlight-card p-5 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800">
+              <span class="font-mono text-xs font-bold text-indigo-500">05</span>
+              <h3 class="text-base font-bold mt-1.5">2 Free Revisions</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Review the live link or dashboard and request polish rounds at no extra cost.</p>
+            </div>
+            <div class="spotlight-card p-5 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800">
+              <span class="font-mono text-xs font-bold text-indigo-500">06</span>
+              <h3 class="text-base font-bold mt-1.5">Launch &amp; Handoff</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Full source files, free Netlify deployment, and a quick usage guide.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="max-w-4xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-violet-400">FAQ</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1 mb-6">Frequently Asked Questions</h2>
+          <div id="faqList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: SKILLS ==================== -->
+    <section id="page-skills" class="page-view">
+      <div class="hero-glow border-b border-slate-200/80 dark:border-slate-800/80 py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <p class="text-xs font-bold uppercase tracking-widest text-indigo-500">Capabilities</p>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Skills, Stack &amp; Credentials</h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+            The analytics, programming, and web deployment tools I use to deliver reliable freelance projects.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-12">
+        <div id="skillsMatrix" class="grid md:grid-cols-2 gap-6"></div>
+
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-500">Verified Learning &amp; Experience</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1 mb-6">Internships, Simulations &amp; Certifications</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="spotlight-card p-5 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 space-y-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-300 text-[11px] font-bold">Internship</span>
+              <h3 class="font-bold text-base">Skillinfy Tech</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Hands-on industry internship applying practical software and analytics workflows.</p>
+            </div>
+            <div class="spotlight-card p-5 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 space-y-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300 text-[11px] font-bold">Virtual Simulations</span>
+              <h3 class="font-bold text-base">Deloitte · Tata · Quantium</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Completed Forage analytics &amp; business data simulations focused on executive dashboards and insights.</p>
+            </div>
+            <div class="spotlight-card p-5 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 space-y-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-300 text-[11px] font-bold">2026 Credentials</span>
+              <h3 class="font-bold text-base">AWS Academy · SAP · FutureSkills</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Certified foundations across cloud computing, enterprise SAP Data &amp; Analytics, and IT skills.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: ABOUT ==================== -->
+    <section id="page-about" class="page-view">
+      <div class="hero-glow border-b border-slate-200/80 dark:border-slate-800/80 py-12 sm:py-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl overflow-hidden ring-2 ring-indigo-500/50 bg-gradient-to-br from-blue-600 to-violet-600 shrink-0 flex items-center justify-center shadow-2xl shadow-indigo-600/20">
+            <img src="https://github.com/Arun-701.png" alt="Arunkumar N" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden w-full h-full items-center justify-center text-2xl font-extrabold text-white">AN</span>
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-indigo-500">About Me</p>
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Arunkumar N</h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-1.5">Data Analyst, Power BI &amp; Web Developer · Tamil Nadu, India</p>
+            <div class="mt-4 flex flex-wrap items-center gap-2.5">
+              <button type="button" class="download-resume-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-600/20 hover:opacity-95 hover:-translate-y-0.5 transition-all">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Download Resume (PDF)
+              </button>
+              <button type="button" class="view-resume-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[#0E1525] border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold hover:border-indigo-500 hover:-translate-y-0.5 transition-all">
+                <i data-lucide="external-link" class="w-4 h-4 text-indigo-500"></i>
+                View PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-7 space-y-5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p>
+            I'm a B.Tech Information Technology student and freelance <strong>Data Analyst &amp; Web Developer</strong> based in Tamil Nadu, India. I combine two practical skills businesses rely on: turning raw spreadsheets into interactive dashboards, and building fast, mobile-ready websites that capture real leads.
+          </p>
+          <p>
+            Prior to my B.Tech in IT, I completed a Diploma in Electronics and Communication Engineering, giving me a structured engineering foundation for clean data models and reliable front-end systems.
+          </p>
+          <p>
+            Whether you need a one-click <strong>Power BI sales dashboard</strong>, a cleaned Python dataset, or a <strong>business website with WhatsApp integration and ₹0 monthly hosting</strong>, I focus on transparent pricing, fast delivery, and clean handoff.
+          </p>
+
+          <div class="pt-3 flex flex-wrap gap-3">
+            <a href="#/work" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white text-sm font-bold hover:opacity-95 transition-opacity">See My Projects →</a>
+            <a href="#/contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-[#0E1525] border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:border-indigo-500 transition-colors">Work With Me</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-6 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Direct Links</p>
+            <a href="https://wa.me/917603800334?text=Hi%20Arunkumar%2C%20I%27d%20like%20to%20connect%20about%20a%20project." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-lg bg-blue-500/15 text-blue-500 flex items-center justify-center"><i data-lucide="message-circle" class="w-4 h-4"></i></span>
+                <div>
+                  <p class="text-xs text-slate-500">WhatsApp</p>
+                  <p class="text-sm font-bold">+91 76038 00334</p>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400"></i>
+            </a>
+            <a href="mailto:arunkumar.da2026@gmail.com" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-lg bg-violet-500/15 text-violet-400 flex items-center justify-center"><i data-lucide="mail" class="w-4 h-4"></i></span>
+                <div>
+                  <p class="text-xs text-slate-500">Email</p>
+                  <p class="text-sm font-bold break-all">arunkumar.da2026@gmail.com</p>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/arunkumar-n-analyst/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center"><i data-lucide="linkedin" class="w-4 h-4"></i></span>
+                <div>
+                  <p class="text-xs text-slate-500">LinkedIn</p>
+                  <p class="text-sm font-bold">/in/arunkumar-n-analyst</p>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400"></i>
+            </a>
+            <a href="https://github.com/Arun-701" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-lg bg-slate-500/15 text-slate-400 flex items-center justify-center"><i data-lucide="github" class="w-4 h-4"></i></span>
+                <div>
+                  <p class="text-xs text-slate-500">GitHub</p>
+                  <p class="text-sm font-bold">github.com/Arun-701</p>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: CONTACT ==================== -->
+    <section id="page-contact" class="page-view">
+      <div class="hero-glow border-b border-slate-200/80 dark:border-slate-800/80 py-12 sm:py-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+          <p class="text-xs font-bold uppercase tracking-widest text-indigo-500">Start a Project</p>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">Let's Build Together.</h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+            Fill out the quick project brief below or message me directly on WhatsApp. I reply within 24 hours with a clear plan and fixed quote.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-4 space-y-4">
+          <a href="https://wa.me/917603800334?text=Hi%20Arunkumar%2C%20I%27d%20like%20to%20start%20a%20freelance%20project." target="_blank" rel="noopener noreferrer" class="spotlight-card block p-5 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 hover:bg-indigo-500/15 transition-colors">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-9 h-9 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white flex items-center justify-center"><i data-lucide="message-circle" class="w-4 h-4"></i></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Fastest Reply</span>
+            </div>
+            <p class="font-bold text-slate-900 dark:text-white">+91 76038 00334</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Tap to open WhatsApp chat directly.</p>
+          </a>
+
+          <a href="mailto:arunkumar.da2026@gmail.com" class="spotlight-card block p-5 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-colors">
+            <p class="text-xs font-bold uppercase tracking-wider text-blue-500 mb-1">Email</p>
+            <p class="font-bold text-sm text-slate-900 dark:text-white break-all">arunkumar.da2026@gmail.com</p>
+            <p class="text-xs text-slate-500 mt-1">Best for sharing CSV/Excel samples or briefs.</p>
+          </a>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 space-y-2 text-xs text-slate-600 dark:text-slate-400">
+            <p class="font-bold text-slate-900 dark:text-white text-sm">What happens next?</p>
+            <p>1. I review your message within 24 hours.</p>
+            <p>2. We confirm scope &amp; fixed pricing (no surprises).</p>
+            <p>3. Work begins with regular progress updates.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 rounded-3xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xl shadow-black/15">
+          <form id="projectForm" name="project-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-5">
+            <input type="hidden" name="form-name" value="project-inquiry" />
+            <p class="hidden"><label>Leave blank: <input name="bot-field" /></label></p>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="clientName" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Name *</label>
+                <input id="clientName" name="name" type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
+              </div>
+              <div>
+                <label for="clientEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Email *</label>
+                <input id="clientEmail" name="email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="clientPhone" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">WhatsApp / Phone (optional)</label>
+                <input id="clientPhone" name="phone" type="tel" placeholder="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
+              </div>
+              <div>
+                <label for="projectType" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Project Type *</label>
+                <select id="projectType" name="project_type" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500">
+                  <option value="">Select a service</option>
+                  <option value="Data Analytics & Cleaning">Data Analytics &amp; Cleaning</option>
+                  <option value="Power BI / Excel Dashboard">Power BI / Excel Dashboard</option>
+                  <option value="Business / Portfolio Website">Business / Portfolio Website</option>
+                  <option value="Custom Web App / Portal">Custom Web App / Portal</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="projectTimeline" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Timeline</label>
+                <select id="projectTimeline" name="timeline" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500">
+                  <option value="Flexible">Flexible</option>
+                  <option value="Within 1 week">Within 1 week</option>
+                  <option value="1-2 weeks">1–2 weeks</option>
+                  <option value="2-4 weeks">2–4 weeks</option>
+                  <option value="ASAP">ASAP</option>
+                </select>
+              </div>
+              <div>
+                <label for="projectBudget" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Estimated Budget</label>
+                <select id="projectBudget" name="budget" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500">
+                  <option value="Not sure yet">Not sure yet</option>
+                  <option value="Under ₹5,000 / $60">Under ₹5,000 / $60</option>
+                  <option value="₹5,000 - ₹15,000 / $60 - $180">₹5,000 – ₹15,000 / $60 – $180</option>
+                  <option value="₹15,000 - ₹35,000 / $180 - $420">₹15,000 – ₹35,000 / $180 – $420</option>
+                  <option value="₹35,000+ / $420+">₹35,000+ / $420+</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="projectDetails" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Project Details *</label>
+              <textarea id="projectDetails" name="details" rows="4" required placeholder="Describe your dataset, dashboard goal, or website idea..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500"></textarea>
+            </div>
+
+            <button id="submitBtn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white text-sm font-bold transition-all shadow-lg shadow-indigo-600/25">
+              <span>Send Project Inquiry</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </form>
+
+          <div id="formSuccessBanner" class="hidden mt-5 p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-sm text-indigo-900 dark:text-indigo-200 space-y-2">
+            <div class="flex items-center gap-2 font-bold">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-500"></i>
+              <span id="formSuccessTitle">Inquiry received!</span>
+            </div>
+            <p id="formSuccessMsg" class="text-xs sm:text-sm leading-relaxed"></p>
+            <a id="whatsappPrefillLink" href="https://wa.me/917603800334" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-300 underline">
+              Send the same details on WhatsApp for a faster reply →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#050811] py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <p class="font-display font-extrabold text-slate-900 dark:text-white">ARUNKUMAR N</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Freelance Data Analyst &amp; Web Developer · Tamil Nadu, India</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-400">
+        <a href="#/" class="hover:text-indigo-500 transition-colors">Home</a>
+        <a href="#/work" class="hover:text-indigo-500 transition-colors">Work</a>
+        <a href="#/services" class="hover:text-indigo-500 transition-colors">Services</a>
+        <a href="#/skills" class="hover:text-indigo-500 transition-colors">Skills</a>
+        <a href="#/about" class="hover:text-indigo-500 transition-colors">About</a>
+        <a href="#/contact" class="hover:text-indigo-500 transition-colors">Contact</a>
+        <button type="button" class="download-resume-btn inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 transition-colors">Resume PDF</button>
+        <a href="https://github.com/Arun-701" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/arunkumar-n-analyst/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition-colors">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Assistant Chat Drawer (100% Free Frontend JS) -->
+  <div id="chatDrawer" class="hidden fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-96 rounded-3xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-700/80 shadow-2xl shadow-black/40 overflow-hidden flex flex-col">
+    <div class="px-4 py-3.5 bg-gradient-to-r from-blue-600 to-violet-600 text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"><i data-lucide="bot" class="w-4 h-4"></i></span>
+        <div>
+          <p class="text-sm font-bold leading-tight">Ask Arun's Assistant</p>
+          <p class="text-[11px] text-indigo-100">Instant answers · Services, Pricing &amp; Projects</p>
+        </div>
+      </div>
+      <button id="closeChatBtn" type="button" aria-label="Close chat" class="p-1.5 rounded-full hover:bg-white/15 transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div id="chatMessages" class="p-4 space-y-3 max-h-72 overflow-y-auto text-xs sm:text-sm bg-slate-50 dark:bg-[#090E1B]">
+      <div class="p-3 rounded-2xl rounded-tl-sm bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">
+        Hi! I'm Arunkumar's portfolio assistant. Ask me about <strong>Power BI dashboards</strong>, <strong>business websites</strong>, <strong>starting prices</strong>, or <strong>delivery timelines</strong>.
+      </div>
+    </div>
+
+    <div class="px-3 pt-2 pb-1.5 bg-white dark:bg-[#0E1525] border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">
+      <button type="button" class="chat-quick-btn px-2.5 py-1 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[11px] font-semibold transition-colors" data-msg="Can I call or WhatsApp Arunkumar?">Call / WhatsApp</button>
+      <button type="button" class="chat-quick-btn px-2.5 py-1 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[11px] font-semibold transition-colors" data-msg="What are your starting prices?">Pricing</button>
+      <button type="button" class="chat-quick-btn px-2.5 py-1 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[11px] font-semibold transition-colors" data-msg="Show me your featured projects">Projects</button>
+      <button type="button" class="chat-quick-btn px-2.5 py-1 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[11px] font-semibold transition-colors" data-msg="Is website hosting really ₹0/month?">Free Hosting</button>
+      <button type="button" class="chat-quick-btn px-2.5 py-1 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[11px] font-semibold transition-colors" data-msg="How fast can you deliver?">Timeline</button>
+      <button type="button" class="chat-quick-btn px-2.5 py-1 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[11px] font-semibold transition-colors" data-msg="What are Arunkumar's skills and certifications?">Skills &amp; Certs</button>
+    </div>
+
+    <form id="chatForm" class="p-3 bg-white dark:bg-[#0E1525] flex items-center gap-2">
+      <input id="chatInput" type="text" placeholder="Type your question..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+      <button type="submit" aria-label="Send message" class="p-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white hover:opacity-90 transition-opacity">
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- Floating Bottom-Right Stack: AI Bot + WhatsApp (Zero Green) -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+    <button id="toggleChatBtn" type="button" aria-label="Open AI Assistant" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-xl shadow-violet-600/35 flex items-center justify-center hover:scale-105 transition-transform">
+      <i data-lucide="bot" class="w-5 h-5"></i>
+    </button>
+    <a href="https://wa.me/917603800334?text=Hi%20Arunkumar%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-xl shadow-blue-600/30 transition-transform hover:scale-105">
+      <i data-lucide="message-circle" class="w-4 h-4"></i>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'superstore-dashboard',
+        category: 'data',
+        categoryLabel: 'DATA ANALYSIS · POWER BI',
+        title: 'Superstore Sales & Profit Dashboard',
+        tagline: 'Interactive KPI reporting for revenue, margins & regional trends',
+        gradient: 'from-[#171c47] via-[#262b78] to-[#4c1d95]',
+        pillBg: 'bg-indigo-500/80 text-white',
+        svgType: 'bars',
+        problem: 'Retail sales records spread across categories, customer segments, and regions make it difficult to spot which products drive real profit and where heavy discounting erodes margins.',
+        solution: 'Cleaned and modeled the Superstore dataset using Power Query, built DAX KPI measures for revenue, margin, and discount impact, and designed an interactive multi-filter dashboard for instant executive drill-downs.',
+        outcome: 'Replaces hours of manual spreadsheet filtering with a single-screen interactive dashboard showing top-performing regions, categories, and monthly trends.',
+        tools: ['Power BI', 'Excel', 'DAX', 'Power Query', 'Data Modeling'],
+        link: 'https://github.com/Arun-701',
+        linkLabel: 'View on GitHub',
+        serviceMatch: 'Power BI / Excel Dashboard'
+      },
+      {
+        id: 'exam-hub',
+        category: 'web',
+        categoryLabel: 'WEB DEVELOPMENT · LIVE APP',
+        title: 'Exam Hub: Interactive Learning Portal',
+        tagline: 'Live Netlify & Supabase web app for structured quizzes & exams',
+        gradient: 'from-[#0f172a] via-[#1e3a8a] to-[#4338ca]',
+        pillBg: 'bg-blue-500/80 text-white',
+        svgType: 'browser',
+        problem: 'Learners preparing for technical interviews need a fast, distraction-free web portal to practice daily scenario questions and take structured weekly mock exams.',
+        solution: 'Designed and deployed a responsive web application backed by Supabase for structured question banks, instant score grading, and clean mobile navigation hosted on Netlify.',
+        outcome: 'Live production web application with fast load speed, cloud database sync, and zero monthly server fees.',
+        tools: ['HTML/CSS/JS', 'Supabase', 'Netlify', 'Responsive UI'],
+        link: 'https://examhub-arun.netlify.app/',
+        linkLabel: 'Open Live App',
+        serviceMatch: 'Custom Web App / Portal'
+      },
+      {
+        id: 'ai-placement-portal',
+        category: 'web',
+        categoryLabel: 'FULL-STACK · AI WEB PORTAL',
+        title: 'AI Placement Intelligence Platform',
+        tagline: 'Full-stack placement preparation & readiness analytics portal',
+        gradient: 'from-[#1e1b4b] via-[#3b1d7a] to-[#6d28d9]',
+        pillBg: 'bg-violet-500/85 text-white',
+        svgType: 'nodes',
+        problem: 'Students preparing for campus and IT placements struggle to track readiness across technical topics, mock tests, and skill gaps in one organized dashboard.',
+        solution: 'Built a full-stack web portal combining structured assessment modules, clean modular UI cards, and visual readiness tracking.',
+        outcome: 'Demonstrates full-stack web architecture, interactive UI craftsmanship, and data-driven progress visualization.',
+        tools: ['JavaScript', 'React', 'HTML/CSS', 'Full-Stack Web', 'UI Design'],
+        link: 'https://github.com/Arun-701',
+        linkLabel: 'View on GitHub',
+        serviceMatch: 'Business / Portfolio Website'
+      },
+      {
+        id: 'covid-data-analysis',
+        category: 'data',
+        categoryLabel: 'DATA SCIENCE · PYTHON EDA',
+        title: 'COVID-19 Exploratory Data Analysis',
+        tagline: 'Cleaning, aggregating & visualizing multi-region time-series trends',
+        gradient: 'from-[#0b1936] via-[#1d4ed8] to-[#4f46e5]',
+        pillBg: 'bg-sky-500/80 text-white',
+        svgType: 'waves',
+        problem: 'Raw public health CSV datasets contain missing entries, inconsistent date formats, and noisy daily spikes that obscure meaningful regional trends.',
+        solution: 'Created a reproducible Python analysis workflow using Pandas, NumPy, and Matplotlib to clean anomalies, compute rolling averages, and plot clear comparative trend curves.',
+        outcome: 'Transforms messy multi-column CSV files into clean charts and reproducible statistical insights.',
+        tools: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Data Cleaning'],
+        link: 'https://github.com/Arun-701',
+        linkLabel: 'View on GitHub',
+        serviceMatch: 'Data Analytics & Cleaning'
+      }
+    ];
+
+    const SERVICES = [
+      {
+        num: '01',
+        badge: 'Data Analysis',
+        title: 'Data Analytics & Cleaning',
+        priceINR: 'Starting at ₹2,500',
+        priceUSD: 'Starting at $30',
+        desc: 'Turn messy Excel, CSV, or SQL exports into clean datasets and clear business insights.',
+        items: ['Excel & CSV data cleaning', 'Python (Pandas) exploratory analysis', 'SQL queries & summary tables', 'Clear PDF / slide summary of findings'],
+        benefit: 'Know which products, customers, and months actually make you money.',
+        formValue: 'Data Analytics & Cleaning'
+      },
+      {
+        num: '02',
+        badge: 'Dashboards',
+        title: 'Power BI & Excel Dashboards',
+        priceINR: 'Starting at ₹4,500',
+        priceUSD: 'Starting at $55',
+        desc: 'Interactive KPI dashboards with slicers, clean data models, and repeatable refresh steps.',
+        items: ['Sales, inventory, or HR KPI dashboards', 'Power Query & DAX calculations', 'Ready-to-share .pbix / .xlsx + PDF export', 'Short walkthrough video on refreshing data'],
+        benefit: 'Your weekly report in one click instead of hours in Excel.',
+        formValue: 'Power BI / Excel Dashboard'
+      },
+      {
+        num: '03',
+        badge: 'Web Development',
+        title: 'Business & Portfolio Websites',
+        priceINR: 'Starting at ₹5,000',
+        priceUSD: 'Starting at $60',
+        desc: 'Fast, mobile-friendly websites built to convert visitors into WhatsApp or email leads.',
+        items: ['Responsive design for mobile & desktop', 'Direct WhatsApp & Netlify contact form', 'Fast load speed & clean SEO structure', 'Free Netlify hosting setup (₹0/month)'],
+        benefit: 'A trustworthy online presence working for your business 24/7.',
+        formValue: 'Business / Portfolio Website'
+      },
+      {
+        num: '04',
+        badge: 'Full-Stack',
+        title: 'Custom Web Apps & Portals',
+        priceINR: 'Starting at ₹9,000',
+        priceUSD: 'Starting at $110',
+        desc: 'Interactive web tools, client portals, or database-backed forms tailored to your workflow.',
+        items: ['Custom interactive UI & live charts', 'Supabase database & authentication', 'Filterable tables, forms, and exports', 'Clean source code & deployment handoff'],
+        benefit: 'Replace manual spreadsheets with a fast web tool built for your team.',
+        formValue: 'Custom Web App / Portal'
+      }
+    ];
+
+    const SKILLS = [
+      {
+        title: 'Data Analytics & BI',
+        accent: 'blue',
+        items: [
+          { name: 'Power BI (DAX & Power Query)', level: 90 },
+          { name: 'Python (Pandas, NumPy, Matplotlib)', level: 88 },
+          { name: 'SQL (Joins, Aggregations, KPIs)', level: 86 },
+          { name: 'Microsoft Excel (Pivot Tables, Formulas)', level: 92 }
+        ]
+      },
+      {
+        title: 'Web Development',
+        accent: 'violet',
+        items: [
+          { name: 'HTML5, CSS3 & Tailwind CSS', level: 92 },
+          { name: 'JavaScript (ES6+, Interactive UI)', level: 86 },
+          { name: 'React & Responsive Web Design', level: 80 },
+          { name: 'Forms, Routing & Mobile UX', level: 88 }
+        ]
+      },
+      {
+        title: 'Cloud, Backend & Deployment',
+        accent: 'sky',
+        items: [
+          { name: 'Netlify Hosting & Netlify Forms', level: 92 },
+          { name: 'Supabase (Database & Auth)', level: 82 },
+          { name: 'Git & GitHub Workflows', level: 88 },
+          { name: 'AWS Cloud & SAP Data Foundations', level: 78 }
+        ]
+      },
+      {
+        title: 'Client Delivery Standards',
+        accent: 'blue',
+        items: [
+          { name: 'Data Cleaning & Validation', level: 90 },
+          { name: 'Executive Storytelling & KPI Design', level: 85 },
+          { name: 'Fast Mobile Performance Optimization', level: 88 },
+          { name: 'Clear Documentation & Handoff', level: 90 }
+        ]
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: 'Do I have to pay monthly hosting fees for a business website?',
+        a: 'No. Static and Jamstack websites deployed on Netlify (including contact forms and HTTPS) run on the free tier with ₹0 monthly hosting cost. You only pay if you choose to buy a custom domain like .com or .in.'
+      },
+      {
+        q: 'How long does a typical dashboard or website take?',
+        a: 'Most data cleaning tasks and single-page business websites are delivered in 3–5 days. Multi-page websites or interactive Power BI dashboards usually take 5–10 days depending on complexity.'
+      },
+      {
+        q: 'How many revisions are included?',
+        a: 'Every project includes 2 rounds of revisions at no extra cost so we can polish colors, layout, or KPI filters until you are completely satisfied.'
+      },
+      {
+        q: 'What format should I send my data in?',
+        a: 'Excel (.xlsx), CSV, Google Sheets, or SQL exports all work seamlessly. If your file has sensitive customer names or phone numbers, you can mask or remove those columns before sharing.'
+      },
+      {
+        q: 'How do payments work?',
+        a: 'For Indian clients, UPI or direct bank transfer is accepted (typically 40% upfront to start and 60% upon delivery). International clients can use Upwork/Fiverr milestones or direct transfer.'
+      }
+    ];
+
+    let activeFilter = 'all';
+    let activeCurrency = 'INR';
+    let activeChartMode = 'sales';
+    let heroChartInstance = null;
+
+    function coverSvgMarkup(type) {
+      if (type === 'nodes') {
+        return `
+          <svg viewBox="0 0 140 120" class="cover-svg w-28 sm:w-32 h-auto opacity-90 shrink-0" fill="none" aria-hidden="true">
+            <g class="svg-float" stroke="rgba(255,255,255,0.45)" stroke-width="2">
+              <line x1="22" y1="60" x2="58" y2="26" />
+              <line x1="22" y1="60" x2="58" y2="94" />
+              <line x1="58" y1="26" x2="96" y2="44" />
+              <line x1="58" y1="26" x2="96" y2="76" />
+              <line x1="58" y1="94" x2="96" y2="44" />
+              <line x1="58" y1="94" x2="96" y2="76" />
+              <line x1="96" y1="44" x2="122" y2="60" />
+              <line x1="96" y1="76" x2="122" y2="60" />
+            </g>
+            <circle cx="22" cy="60" r="8" fill="#ffffff" />
+            <circle cx="58" cy="26" r="8" fill="#ffffff" />
+            <circle cx="58" cy="94" r="8" fill="#ffffff" />
+            <circle cx="96" cy="44" r="7" fill="#e0e7ff" />
+            <circle cx="96" cy="76" r="7" fill="#e0e7ff" />
+            <circle cx="122" cy="60" r="10" fill="#8b5cf6" class="svg-node svg-node-accent" />
+          </svg>
+        `;
+      }
+      if (type === 'bars') {
+        return `
+          <svg viewBox="0 0 140 110" class="cover-svg w-28 sm:w-32 h-auto opacity-90 shrink-0" fill="none" aria-hidden="true">
+            <line x1="12" y1="96" x2="132" y2="96" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+            <rect x="20" y="54" width="18" height="42" rx="5" fill="rgba(255,255,255,0.45)" class="svg-bar svg-bar-1" />
+            <rect x="48" y="38" width="18" height="58" rx="5" fill="rgba(255,255,255,0.7)" class="svg-bar svg-bar-2" />
+            <rect x="76" y="48" width="18" height="48" rx="5" fill="rgba(199,210,254,0.85)" class="svg-bar svg-bar-3" />
+            <rect x="104" y="20" width="18" height="76" rx="5" fill="#60a5fa" class="svg-bar svg-bar-4" />
+            <path d="M26 44 L57 26 L85 36 L113 12" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="svg-float" />
+          </svg>
+        `;
+      }
+      if (type === 'browser') {
+        return `
+          <svg viewBox="0 0 140 110" class="cover-svg w-28 sm:w-32 h-auto opacity-90 shrink-0" fill="none" aria-hidden="true">
+            <g class="svg-float">
+              <rect x="10" y="14" width="120" height="82" rx="12" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
+              <line x1="10" y1="32" x2="130" y2="32" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
+              <circle cx="24" cy="23" r="3" fill="#ffffff" />
+              <circle cx="35" cy="23" r="3" fill="#93c5fd" />
+              <circle cx="46" cy="23" r="3" fill="#a78bfa" />
+              <rect x="22" y="44" width="44" height="38" rx="6" fill="rgba(255,255,255,0.22)" />
+              <rect x="74" y="44" width="44" height="16" rx="5" fill="rgba(96,165,250,0.65)" />
+              <rect x="74" y="66" width="44" height="16" rx="5" fill="rgba(167,139,250,0.55)" />
+            </g>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 140 110" class="cover-svg w-28 sm:w-32 h-auto opacity-90 shrink-0" fill="none" aria-hidden="true">
+          <g class="svg-float">
+            <path d="M12 78 C32 42, 54 88, 76 48 C98 16, 114 58, 130 24" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+            <path d="M12 90 C36 62, 58 96, 82 64 C104 38, 116 74, 130 48" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+            <circle cx="76" cy="48" r="6" fill="#60a5fa" class="svg-node svg-node-accent" />
+            <circle cx="130" cy="24" r="6" fill="#c4b5fd" />
+          </g>
+        </svg>
+      `;
+    }
+
+    function typographicBannerHtml(p, isLarge) {
+      const chips = p.tools.map((t) => `<span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-[11px] font-medium">${t}</span>`).join('');
+      return `
+        <div class="relative overflow-hidden bg-gradient-to-br ${p.gradient} ${isLarge ? 'p-7 sm:p-10 min-h-[260px]' : 'p-6 min-h-[235px]'} flex flex-col justify-between text-white">
+          <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/25 via-white/5 to-transparent pointer-events-none"></div>
+          <div class="relative z-10 flex items-start justify-between gap-4">
+            <div class="space-y-3 max-w-md">
+              <span class="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase ${p.pillBg} shadow-sm">${p.categoryLabel}</span>
+              <h3 class="font-display ${isLarge ? 'text-2xl sm:text-4xl' : 'text-xl sm:text-2xl'} font-extrabold leading-tight tracking-tight text-white">${p.title}</h3>
+              <p class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">${p.tagline}</p>
+            </div>
+            <div class="hidden sm:flex items-center justify-center pt-2">
+              ${coverSvgMarkup(p.svgType)}
+            </div>
+          </div>
+          <div class="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">${chips}</div>
+            <span class="text-[10px] font-mono text-white/65 tracking-wide">arunkumarn-portfolio.netlify.app</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function projectCardHtml(p) {
+      return `
+        <article class="spotlight-card group rounded-3xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col justify-between shadow-sm hover:border-indigo-500/60 hover:shadow-2xl hover:shadow-indigo-950/20">
+          <div>
+            ${typographicBannerHtml(p, false)}
+            <div class="p-6 space-y-2.5">
+              <h4 class="font-display text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-500 transition-colors">${p.title}</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${p.problem}</p>
+              <div class="pt-1 text-xs text-slate-700 dark:text-slate-300">
+                <span class="font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mr-1">Outcome</span>
+                <span>${p.outcome}</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-5 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3">
+            <a href="#/project/${p.id}" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 hover:gap-2.5 transition-all">
+              View Case Study <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+            <a href="${p.link}" target="_blank" rel="noopener noreferrer" aria-label="${p.linkLabel}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-colors">
+              <i data-lucide="${p.link.includes('github') ? 'github' : 'external-link'}" class="w-3.5 h-3.5"></i>
+              <span>${p.linkLabel}</span>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function attachSpotlightListeners() {
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        if (card.dataset.spotlightBound) return;
+        card.dataset.spotlightBound = '1';
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    const CHART_PRESETS = {
+      sales: {
+        type: 'line',
+        subtitle: 'Monthly revenue & profit trend · Superstore sample',
+        kpis: [
+          { l: 'Revenue', v: '₹2.45L', s: '+18.4% MoM' },
+          { l: 'Profit Margin', v: '21.6%', s: '+2.8 pts' },
+          { l: 'Orders', v: '1,284', s: '4 Regions' }
+        ],
+        labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        datasets: [
+          {
+            label: 'Revenue (₹K)',
+            data: [148, 172, 165, 204, 228, 245],
+            borderColor: '#3b82f6',
+            backgroundColor: 'rgba(59, 130, 246, 0.18)',
+            fill: true,
+            tension: 0.38,
+            borderWidth: 2.5,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#60a5fa'
+          },
+          {
+            label: 'Profit (₹K)',
+            data: [32, 39, 36, 46, 52, 58],
+            borderColor: '#8b5cf6',
+            backgroundColor: 'rgba(139, 92, 246, 0.14)',
+            fill: true,
+            tension: 0.38,
+            borderWidth: 2.5,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#a78bfa'
+          }
+        ]
+      },
+      category: {
+        type: 'bar',
+        subtitle: 'Revenue by product category · Power BI sample',
+        kpis: [
+          { l: 'Top Category', v: 'Tech', s: '₹4.1L Sales' },
+          { l: 'Best Margin', v: '24.2%', s: 'Office Supp.' },
+          { l: 'Segments', v: '3 Core', s: 'B2B + Retail' }
+        ],
+        labels: ['Technology', 'Office', 'Furniture', 'Accessories'],
+        datasets: [
+          {
+            label: 'Sales (₹K)',
+            data: [410, 295, 260, 190],
+            backgroundColor: ['#2563eb', '#4f46e5', '#7c3aed', '#0284c7'],
+            borderRadius: 8,
+            maxBarThickness: 44
+          }
+        ]
+      },
+      web: {
+        type: 'bar',
+        subtitle: 'Lighthouse performance benchmark · Netlify deploy',
+        kpis: [
+          { l: 'Load Time', v: '0.8s', s: 'Mobile Fast' },
+          { l: 'Hosting Cost', v: '₹0 / mo', s: 'Netlify Free' },
+          { l: 'SEO Score', v: '98 / 100', s: 'Clean HTML' }
+        ],
+        labels: ['Performance', 'Accessibility', 'Best Practices', 'SEO'],
+        datasets: [
+          {
+            label: 'Score (/100)',
+            data: [98, 97, 100, 98],
+            backgroundColor: ['#3b82f6', '#6366f1', '#8b5cf6', '#38bdf8'],
+            borderRadius: 8,
+            maxBarThickness: 44
+          }
+        ]
+      }
+    };
+
+    function renderHeroChart(mode) {
+      activeChartMode = mode;
+      const preset = CHART_PRESETS[mode];
+      const isDark = document.documentElement.classList.contains('dark');
+      const tickColor = isDark ? '#94a3b8' : '#475569';
+      const gridColor = isDark ? 'rgba(148, 163, 184, 0.1)' : 'rgba(15, 23, 42, 0.08)';
+
+      document.getElementById('chartSubtitle').textContent = preset.subtitle;
+      preset.kpis.forEach((k, idx) => {
+        document.getElementById(`kpiLabel${idx + 1}`).textContent = k.l;
+        document.getElementById(`kpiVal${idx + 1}`).textContent = k.v;
+        document.getElementById(`kpiSub${idx + 1}`).textContent = k.s;
+      });
+
+      const canvas = document.getElementById('heroLiveChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (heroChartInstance) heroChartInstance.destroy();
+
+      heroChartInstance = new Chart(canvas.getContext('2d'), {
+        type: preset.type,
+        data: {
+          labels: preset.labels,
+          datasets: preset.datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              display: preset.datasets.length > 1,
+              labels: { color: tickColor, boxWidth: 10, usePointStyle: true, font: { family: 'Inter', size: 11 } }
+            },
+            tooltip: {
+              backgroundColor: isDark ? '#0f172a' : '#1e293b',
+              titleColor: '#f8fafc',
+              bodyColor: '#cbd5e1',
+              borderColor: 'rgba(99, 102, 241, 0.4)',
+              borderWidth: 1,
+              padding: 10,
+              cornerRadius: 10
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 11 } },
+              grid: { display: false }
+            },
+            y: {
+              beginAtZero: true,
+              ticks: { color: tickColor, font: { family: 'JetBrains Mono', size: 11 } },
+              grid: { color: gridColor }
+            }
+          }
+        }
+      });
+    }
+
+    function renderHomeBlocks() {
+      document.getElementById('homeFeaturedGrid').innerHTML = PROJECTS.slice(0, 2).map(projectCardHtml).join('');
+      document.getElementById('homeServicesStrip').innerHTML = SERVICES.map((s) => `
+        <a href="#/services" class="spotlight-card p-5 rounded-2xl bg-slate-50 dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 hover:border-indigo-500/60 transition-all flex flex-col justify-between gap-3">
+          <div>
+            <span class="font-mono text-xs font-bold text-indigo-500">${s.num} · ${s.badge}</span>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mt-1.5">${s.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">${s.desc}</p>
+          </div>
+          <p class="text-xs font-bold text-blue-600 dark:text-blue-400">${s.priceINR} →</p>
+        </a>
+      `).join('');
+      attachSpotlightListeners();
+    }
+
+    function renderWorkGrid() {
+      const grid = document.getElementById('projectsGrid');
+      const filtered = activeFilter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === activeFilter);
+      grid.innerHTML = filtered.map(projectCardHtml).join('');
+      attachSpotlightListeners();
+      lucide.createIcons();
+    }
+
+    function renderCaseStudy(projectId) {
+      const p = PROJECTS.find((item) => item.id === projectId) || PROJECTS[0];
+      const container = document.getElementById('caseStudyContainer');
+      container.innerHTML = `
+        <div class="flex items-center justify-between gap-4">
+          <a href="#/work" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-500 hover:text-indigo-500 transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to All Work
+          </a>
+          <span class="px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 text-xs font-bold">${p.categoryLabel}</span>
+        </div>
+
+        <div class="rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl">
+          ${typographicBannerHtml(p, true)}
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="spotlight-card p-6 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-rose-400">01 · The Problem</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${p.problem}</p>
+          </div>
+          <div class="spotlight-card p-6 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-violet-400">02 · What I Built</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${p.solution}</p>
+          </div>
+          <div class="spotlight-card p-6 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-blue-400">03 · Outcome</p>
+            <p class="text-sm text-slate-900 dark:text-white font-medium leading-relaxed">${p.outcome}</p>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Tech Stack Used</p>
+            <div class="flex flex-wrap gap-2">
+              ${p.tools.map((t) => `<span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:border-indigo-500 transition-colors">
+              ${p.linkLabel} <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+            <button type="button" id="caseStudyInquireBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white text-xs font-bold hover:opacity-95 transition-opacity">
+              Request Similar Project →
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('caseStudyInquireBtn').addEventListener('click', () => {
+        document.getElementById('projectType').value = p.serviceMatch;
+        window.location.hash = '#/contact';
+      });
+      attachSpotlightListeners();
+      lucide.createIcons();
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      grid.innerHTML = SERVICES.map((s) => {
+        const price = activeCurrency === 'INR' ? s.priceINR : s.priceUSD;
+        const listHtml = s.items.map((item) => `<li class="flex items-start gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300"><i data-lucide="check" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i><span>${item}</span></li>`).join('');
+        return `
+          <div class="spotlight-card rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between hover:border-indigo-500/60 shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs font-bold text-slate-500">${s.num} · ${s.badge}</span>
+                <span class="px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-xs font-bold">${price}</span>
+              </div>
+              <h3 class="font-display text-xl font-extrabold text-slate-900 dark:text-white">${s.title}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">${s.desc}</p>
+              <ul class="mt-4 space-y-2">${listHtml}</ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
+              <p class="text-xs font-semibold text-blue-600 dark:text-blue-400">→ ${s.benefit}</p>
+              <button type="button" class="select-service-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white text-xs font-bold transition-all" data-service="${s.formValue}">
+                Request ${s.title} →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.select-service-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('projectType').value = btn.dataset.service;
+          window.location.hash = '#/contact';
+          setTimeout(() => document.getElementById('clientName').focus(), 200);
+        });
+      });
+      attachSpotlightListeners();
+      lucide.createIcons();
+    }
+
+    function renderSkills() {
+      const container = document.getElementById('skillsMatrix');
+      container.innerHTML = SKILLS.map((group) => {
+        const barGradient = group.accent === 'violet'
+          ? 'from-indigo-500 to-violet-400'
+          : group.accent === 'sky'
+          ? 'from-sky-500 to-blue-400'
+          : 'from-blue-600 to-indigo-400';
+
+        const rows = group.items.map((item) => `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-medium">
+              <span class="text-slate-700 dark:text-slate-200">${item.name}</span>
+              <span class="font-mono text-xs text-slate-500">${item.level}%</span>
+            </div>
+            <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r ${barGradient}" style="width: ${item.level}%"></div>
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <div class="spotlight-card p-6 rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 space-y-5">
+            <h3 class="font-display text-lg font-extrabold text-slate-900 dark:text-white">${group.title}</h3>
+            <div class="space-y-4">${rows}</div>
+          </div>
+        `;
+      }).join('');
+      attachSpotlightListeners();
+    }
+
+    function renderFaqs() {
+      const list = document.getElementById('faqList');
+      list.innerHTML = FAQS.map((f, idx) => `
+        <div class="faq-item rounded-2xl bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-900/60 transition-colors" aria-expanded="false" data-index="${idx}">
+            <span>${f.q}</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content px-5">
+            <p class="pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${f.a}</p>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.faq-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const parent = btn.closest('.faq-item');
+          const isOpen = parent.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach((el) => {
+            el.classList.remove('open');
+            el.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            parent.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    function getAssistantReply(text) {
+      const raw = text.toLowerCase().trim();
+      const cleaned = raw.replace(/[^\w\s₹$+@.-]/g, ' ').replace(/\s+/g, ' ').trim();
+      const words = new Set(cleaned.split(' ').filter(Boolean));
+
+      const intents = [
+        {
+          id: 'call',
+          phrases: ['can i call', 'phone number', 'mobile number', 'call him', 'call them', 'call you', 'call arun', 'voice call', 'video call', 'book a call', 'schedule a call', 'discovery call', 'talk to'],
+          keywords: ['call', 'phone', 'mobile', 'number', 'ring', 'dial', 'speak', 'talk', 'zoom', 'meet', 'meeting', 'schedule'],
+          reply: 'Yes! You can call or WhatsApp <strong>Arunkumar N</strong> directly at <a href="tel:+917603800334" class="underline text-indigo-500 font-bold">+91 76038 00334</a> (best hours: 9 AM – 8 PM IST) or <a href="https://wa.me/917603800334?text=Hi%20Arunkumar%2C%20I%27d%20like%20to%20schedule%20a%20quick%20call%20about%20a%20project." target="_blank" rel="noopener" class="underline text-indigo-500 font-bold">message on WhatsApp ↗</a> to set up a free 15-minute discovery call.'
+        },
+        {
+          id: 'connect',
+          phrases: ['how can i connect', 'how to connect', 'how do i connect', 'connect with', 'get in touch', 'reach out', 'reach him', 'reach them', 'contact him', 'contact them', 'contact you', 'send a message'],
+          keywords: ['connect', 'contact', 'reach', 'dm', 'whatsapp', 'inbox', 'touch', 'communicate'],
+          reply: 'You can connect with <strong>Arunkumar N</strong> in 4 quick ways:<br>• <strong>WhatsApp / Call:</strong> <a href="https://wa.me/917603800334" target="_blank" rel="noopener" class="underline text-indigo-500 font-bold">+91 76038 00334 ↗</a><br>• <strong>Email:</strong> <a href="mailto:arunkumar.da2026@gmail.com" class="underline text-indigo-500 font-bold">arunkumar.da2026@gmail.com</a><br>• <strong>LinkedIn / GitHub:</strong> <a href="https://www.linkedin.com/in/arunkumar-n-analyst/" target="_blank" rel="noopener" class="underline text-indigo-500 font-bold">LinkedIn ↗</a> · <a href="https://github.com/Arun-701" target="_blank" rel="noopener" class="underline text-indigo-500 font-bold">GitHub ↗</a><br>• Or send a brief on the <a href="#/contact" class="underline text-indigo-500 font-bold">Contact page →</a>'
+        },
+        {
+          id: 'email',
+          phrases: ['email address', 'mail id', 'send email', 'send an email'],
+          keywords: ['email', 'mail', 'gmail', 'e-mail'],
+          reply: 'You can email Arunkumar N at <a href="mailto:arunkumar.da2026@gmail.com" class="underline text-indigo-500 font-bold">arunkumar.da2026@gmail.com</a>, or submit your project details directly via the <a href="#/contact" class="underline text-indigo-500 font-bold">Contact form →</a> (replies within 24 hours).'
+        },
+        {
+          id: 'social',
+          phrases: ['linkedin profile', 'github profile', 'github link', 'source code', 'social media'],
+          keywords: ['linkedin', 'github', 'git', 'repo', 'repositories', 'social'],
+          reply: 'Here are Arunkumar N\'s verified profiles: <a href="https://www.linkedin.com/in/arunkumar-n-analyst/" target="_blank" rel="noopener" class="underline text-indigo-500 font-bold">LinkedIn ↗</a> and <a href="https://github.com/Arun-701" target="_blank" rel="noopener" class="underline text-indigo-500 font-bold">GitHub (@Arun-701) ↗</a>.'
+        },
+        {
+          id: 'pricing',
+          phrases: ['how much', 'starting price', 'starting prices', 'price list', 'service cost', 'your rates', 'how much do you charge'],
+          keywords: ['price', 'prices', 'pricing', 'cost', 'costs', 'rate', 'rates', 'budget', 'charge', 'fee', 'fees', 'quote', 'rupee', 'inr', 'usd', 'dollar', 'package', 'packages', 'cheap', 'affordable'],
+          reply: 'Transparent starting packages (toggle INR/USD on Services):<br>• <strong>Data Cleaning &amp; Automation:</strong> ₹2,500 ($30)<br>• <strong>Power BI / Excel Dashboard:</strong> ₹4,500 ($55)<br>• <strong>Business Website (₹0 hosting):</strong> ₹5,000 ($60)<br>• <strong>Custom Web App / Portal:</strong> ₹9,000 ($110)<br><a href="#/services" class="underline text-indigo-500 font-bold">View full packages →</a>'
+        },
+        {
+          id: 'free_hosting',
+          phrases: ['free hosting', 'zero cost', '0 cost', '₹0', 'monthly fee', 'monthly cost', 'no backend', 'netlify forms'],
+          keywords: ['free', 'hosting', 'netlify', 'server', 'domain', 'monthly', 'maintenance', 'backend'],
+          reply: 'Static portfolios and business websites are deployed on <strong>Netlify\'s free tier (₹0/month)</strong> with free built-in <strong>Netlify Forms</strong> for client inquiries and direct WhatsApp links—no paid server required. You only pay if you choose a custom <code>.com/.in</code> domain later.'
+        },
+        {
+          id: 'timeline',
+          phrases: ['how fast', 'how long', 'delivery time', 'turnaround time', 'how many days'],
+          keywords: ['time', 'timeline', 'fast', 'long', 'days', 'weeks', 'urgent', 'deadline', 'turnaround', 'deliver', 'delivery', 'when'],
+          reply: 'Typical delivery timelines:<br>• <strong>Data Cleaning / EDA:</strong> 2–3 days<br>• <strong>Power BI Dashboard or 1-Page Website:</strong> 3–5 days<br>• <strong>Multi-Page Site / Custom Web App:</strong> 7–14 days<br>Every project includes <strong>2 free revision rounds</strong>. <a href="#/contact" class="underline text-indigo-500 font-bold">Share your deadline →</a>'
+        },
+        {
+          id: 'hire',
+          phrases: ['how to hire', 'how do i hire', 'start a project', 'work with you', 'work with him', 'book a project'],
+          keywords: ['hire', 'book', 'start', 'process', 'workflow', 'steps', 'order', 'engage'],
+          reply: 'Hiring Arunkumar takes 3 simple steps:<br>1. Share your goal on the <a href="#/contact" class="underline text-indigo-500 font-bold">Contact form</a> or <a href="https://wa.me/917603800334" target="_blank" rel="noopener" class="underline text-indigo-500 font-bold">WhatsApp ↗</a>.<br>2. Get a free scope breakdown &amp; fixed quote within 24 hours.<br>3. Fast build with live preview links and 2 free revision rounds.'
+        },
+        {
+          id: 'revisions_payment',
+          phrases: ['revision rounds', 'payment method', 'how to pay', 'money back', 'after delivery'],
+          keywords: ['revision', 'revisions', 'change', 'changes', 'edit', 'support', 'refund', 'payment', 'pay', 'upi', 'advance', 'milestone'],
+          reply: 'Every package includes <strong>2 free revision rounds</strong> plus a clean handover guide. Payments work on simple milestones via <strong>UPI or bank transfer</strong> (or PayPal/Wise for international clients), with zero hidden monthly fees.'
+        },
+        {
+          id: 'superstore',
+          phrases: ['superstore dashboard', 'sales dashboard', 'profit dashboard'],
+          keywords: ['superstore', 'sales', 'profit', 'margin'],
+          reply: 'The <strong>Superstore Sales &amp; Profit Dashboard</strong> is an interactive Power BI &amp; Excel reporting system tracking regional revenue, profit margins, and category trends with DAX measures. <a href="#/project/superstore-dashboard" class="underline text-indigo-500 font-bold">Read the case study →</a>'
+        },
+        {
+          id: 'exam_hub',
+          phrases: ['exam hub', 'exam portal', 'learning portal', 'live app'],
+          keywords: ['exam', 'examhub', 'quiz', 'quizzes', 'mcq', 'learning'],
+          reply: '<strong>Exam Hub</strong> is a live interactive learning &amp; MCQ exam web app built with HTML/CSS/JS, Supabase, and Netlify. <a href="https://examhub-arun.netlify.app/" target="_blank" rel="noopener" class="underline text-indigo-500 font-bold">Try Live App ↗</a> · <a href="#/project/exam-hub" class="underline text-indigo-500 font-bold">Case Study →</a>'
+        },
+        {
+          id: 'ai_placement',
+          phrases: ['ai placement', 'placement platform', 'placement intelligence'],
+          keywords: ['placement', 'campus', 'intelligence', 'recruiter'],
+          reply: 'The <strong>AI Placement Intelligence Platform</strong> is a full-stack web portal designed to track readiness metrics, student skill gaps, and placement analytics in one clean interface. <a href="#/project/ai-placement" class="underline text-indigo-500 font-bold">View case study →</a>'
+        },
+        {
+          id: 'covid_eda',
+          phrases: ['covid eda', 'covid 19', 'covid-19', 'exploratory data'],
+          keywords: ['covid', 'pandemic', 'matplotlib', 'eda'],
+          reply: 'The <strong>COVID-19 Exploratory Data Analysis</strong> project cleans and visualizes multi-country time-series trends using Python, Pandas, and Matplotlib. <a href="#/project/covid-eda" class="underline text-indigo-500 font-bold">Inspect project →</a>'
+        },
+        {
+          id: 'powerbi',
+          phrases: ['power bi', 'power query', 'kpi dashboard', 'bi dashboard', 'business intelligence'],
+          keywords: ['powerbi', 'dashboard', 'dashboards', 'bi', 'kpi', 'dax', 'report', 'reporting', 'chart', 'charts', 'visual', 'visualization'],
+          reply: 'Arunkumar builds interactive <strong>Power BI &amp; Excel KPI dashboards</strong>—complete with Power Query cleaning, clean data modeling, DAX measures, and executive filters. <a href="#/project/superstore-dashboard" class="underline text-indigo-500 font-bold">See Superstore Dashboard →</a>'
+        },
+        {
+          id: 'data_analysis',
+          phrases: ['data analysis', 'data analyst', 'data cleaning', 'messy data', 'clean excel', 'python script'],
+          keywords: ['data', 'clean', 'cleaning', 'excel', 'csv', 'spreadsheet', 'spreadsheets', 'python', 'pandas', 'sql', 'analytics', 'analysis', 'analyst'],
+          reply: 'Data services cover <strong>CSV/Excel cleaning, SQL querying, Python/Pandas automation, and exploratory analysis</strong>—turning messy raw files into structured, decision-ready reports. <a href="#/services" class="underline text-indigo-500 font-bold">See Data packages →</a>'
+        },
+        {
+          id: 'website',
+          phrases: ['website development', 'web design', 'landing page', 'business website', 'portfolio website', 'build a website', 'make a website'],
+          keywords: ['web', 'website', 'websites', 'site', 'sites', 'landing', 'responsive', 'html', 'css', 'frontend', 'design', 'redesign'],
+          reply: 'Arunkumar builds fast, mobile-first <strong>business websites, landing pages, and portfolios</strong> with WhatsApp CTAs, interactive forms, and ₹0/month Netlify hosting. <a href="#/services" class="underline text-indigo-500 font-bold">Explore Web packages →</a>'
+        },
+        {
+          id: 'webapp',
+          phrases: ['web app', 'full stack', 'custom app', 'react app', 'supabase app'],
+          keywords: ['app', 'apps', 'react', 'supabase', 'database', 'auth', 'login', 'portal', 'fullstack', 'javascript', 'js'],
+          reply: 'Need more than a static site? Arunkumar builds <strong>custom interactive web apps &amp; portals</strong> using React, JavaScript, and Supabase (database + auth) deployed cleanly on Netlify. <a href="#/project/exam-hub" class="underline text-indigo-500 font-bold">See Exam Hub →</a>'
+        },
+        {
+          id: 'projects',
+          phrases: ['featured projects', 'your work', 'your projects', 'show projects', 'case study', 'case studies', 'past work'],
+          keywords: ['project', 'projects', 'work', 'portfolio', 'sample', 'samples', 'example', 'examples', 'demo', 'built'],
+          reply: 'Featured projects include:<br>• <strong>Superstore Sales &amp; Profit Dashboard</strong> (Power BI)<br>• <strong>Exam Hub Learning Portal</strong> (Live Web App)<br>• <strong>AI Placement Intelligence Platform</strong> (Full-Stack)<br>• <strong>COVID-19 Exploratory Data Analysis</strong> (Python)<br><a href="#/work" class="underline text-indigo-500 font-bold">Browse all work →</a>'
+        },
+        {
+          id: 'skills',
+          phrases: ['tech stack', 'what tools', 'what skills', 'programming languages', 'skills and certifications'],
+          keywords: ['skill', 'skills', 'stack', 'tool', 'tools', 'tech', 'technology', 'language', 'languages', 'capable'],
+          reply: 'Core stack:<br>• <strong>Data:</strong> Power BI, Excel, Power Query, DAX, SQL, Python (Pandas, Matplotlib)<br>• <strong>Web:</strong> HTML5, CSS3, Tailwind, JavaScript, React, Supabase, Netlify, Git/GitHub<br><a href="#/skills" class="underline text-indigo-500 font-bold">View full Skills matrix →</a>'
+        },
+        {
+          id: 'resume',
+          phrases: ['download resume', 'your resume', 'his resume', 'get resume', 'resume pdf', 'view resume', 'download cv'],
+          keywords: ['resume', 'cv', 'biodata', 'pdf', 'download'],
+          reply: 'You can get Arunkumar N\'s latest PDF resume directly here: <button type="button" class="download-resume-btn underline text-indigo-500 font-bold">Download arunkumar_resume_da2026.pdf ↓</button> or <button type="button" class="view-resume-btn underline text-indigo-500 font-bold">View PDF ↗</button>.'
+        },
+        {
+          id: 'about_certs',
+          phrases: ['who is arun', 'who are you', 'tell me about', 'your background', 'your experience', 'your education', 'your certifications'],
+          keywords: ['about', 'who', 'background', 'experience', 'intern', 'internship', 'skillinfy', 'college', 'degree', 'education', 'cert', 'certs', 'certificate', 'certifications', 'aws', 'sap', 'deloitte', 'tata', 'quantium', 'forage'],
+          reply: '<strong>Arunkumar N</strong> is a Data Analyst &amp; Web Developer (B.Tech IT, Sona College of Technology) with internship experience at <strong>Skillinfy Tech</strong>, virtual simulations with <strong>Deloitte, Tata &amp; Quantium</strong>, and 2026 certifications from <strong>AWS Academy, FutureSkills &amp; SAP</strong>. <a href="#/about" class="underline text-indigo-500 font-bold">Read About page →</a>'
+        },
+        {
+          id: 'location_remote',
+          phrases: ['where are you', 'where is he', 'are you available', 'remote work', 'work remotely', 'time zone'],
+          keywords: ['where', 'location', 'city', 'salem', 'tamil', 'nadu', 'india', 'remote', 'remotely', 'online', 'international', 'timezone', 'available', 'availability', 'freelance', 'open'],
+          reply: 'Arunkumar N is based in <strong>Tamil Nadu, India (IST)</strong> and is currently <strong>available for remote freelance projects</strong> across India and worldwide—with quick updates over WhatsApp or email.'
+        },
+        {
+          id: 'greeting',
+          phrases: ['good morning', 'good afternoon', 'good evening', 'how are you', 'whats up'],
+          keywords: ['hi', 'hello', 'hey', 'hii', 'helo', 'namaste', 'vanakkam', 'yo'],
+          reply: 'Hey there! Ask me anything about <strong>Arunkumar N</strong>—like how to call or WhatsApp him, starting prices, Power BI dashboards, ₹0-hosting websites, or live projects.'
+        },
+        {
+          id: 'thanks',
+          phrases: ['thank you', 'thanks a lot', 'sounds good', 'got it', 'see you'],
+          keywords: ['thank', 'thanks', 'thx', 'ok', 'okay', 'cool', 'nice', 'great', 'awesome', 'bye', 'goodbye'],
+          reply: 'Glad to help! Whenever you\'re ready to start a project, tap the <strong>WhatsApp</strong> button below or head to the <a href="#/contact" class="underline text-indigo-500 font-bold">Contact page →</a>.'
+        }
+      ];
+
+      let bestIntent = null;
+      let bestScore = 0;
+
+      for (const intent of intents) {
+        let score = 0;
+        for (const phrase of intent.phrases) {
+          if (cleaned.includes(phrase) || raw.includes(phrase)) score += 4;
+        }
+        for (const kw of intent.keywords) {
+          if (words.has(kw)) {
+            score += 2;
+          } else if (kw.length >= 4 && cleaned.includes(kw)) {
+            score += 1;
+          }
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestIntent = intent;
+        }
+      }
+
+      if (bestIntent && bestScore > 0) {
+        return bestIntent.reply;
+      }
+
+      return 'I\'m not sure I caught that—try tapping a topic below, or reach Arunkumar directly on <a href="https://wa.me/917603800334" target="_blank" rel="noopener" class="underline text-indigo-500 font-bold">WhatsApp (+91 76038 00334) ↗</a>:' +
+        '<div class="mt-2.5 flex flex-wrap gap-1.5">' +
+        '<button type="button" class="chat-inline-chip px-2.5 py-1 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[11px] font-semibold" data-msg="Can I call or WhatsApp Arunkumar?">Call / Connect</button>' +
+        '<button type="button" class="chat-inline-chip px-2.5 py-1 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[11px] font-semibold" data-msg="What are your starting prices?">See Pricing</button>' +
+        '<button type="button" class="chat-inline-chip px-2.5 py-1 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[11px] font-semibold" data-msg="Show me your featured projects">View Projects</button>' +
+        '<button type="button" class="chat-inline-chip px-2.5 py-1 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[11px] font-semibold" data-msg="Who is Arunkumar?">About Arun</button>' +
+        '</div>';
+    }
+
+    function sendChatMessage(raw) {
+      const msg = raw.trim();
+      if (!msg) return;
+      const box = document.getElementById('chatMessages');
+      const userBubble = document.createElement('div');
+      userBubble.className = 'ml-8 p-3 rounded-2xl rounded-tr-sm bg-gradient-to-r from-blue-600 to-violet-600 text-white text-right';
+      userBubble.textContent = msg;
+      box.appendChild(userBubble);
+
+      const botBubble = document.createElement('div');
+      botBubble.className = 'mr-6 p-3 rounded-2xl rounded-tl-sm bg-white dark:bg-[#131C31] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 leading-relaxed';
+      botBubble.innerHTML = getAssistantReply(msg);
+      box.appendChild(botBubble);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function handleRoute() {
+      const raw = (window.location.hash || '#/').replace(/^#\/?/, '');
+      const parts = raw.split('/').filter(Boolean);
+      const route = parts[0] || 'home';
+
+      document.querySelectorAll('.page-view').forEach((sec) => sec.classList.remove('active'));
+
+      let activeNavKey = route;
+      if (route === 'project' && parts[1]) {
+        renderCaseStudy(parts[1]);
+        document.getElementById('page-project').classList.add('active');
+        activeNavKey = 'work';
+      } else {
+        const target = document.getElementById(`page-${route}`) || document.getElementById('page-home');
+        target.classList.add('active');
+        if (!document.getElementById(`page-${route}`)) activeNavKey = 'home';
+      }
+
+      document.querySelectorAll('#desktopNav .nav-link').forEach((link) => {
+        const isActive = link.dataset.route === activeNavKey;
+        link.className = isActive
+          ? 'nav-link px-3.5 py-1.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-bold transition-all'
+          : 'nav-link px-3.5 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-300 transition-all';
+      });
+
+      document.getElementById('mobileMenu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function runSiteSearch(rawQuery) {
+      const query = rawQuery.trim().toLowerCase();
+      const box = document.getElementById('searchResultsBox');
+      const list = document.getElementById('searchResultsList');
+      const countEl = document.getElementById('searchResultsCount');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      if (!query) {
+        box.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      const results = [];
+
+      PROJECTS.forEach((p) => {
+        const hay = `${p.title} ${p.tagline} ${p.categoryLabel} ${p.tools.join(' ')} ${p.problem}`.toLowerCase();
+        if (hay.includes(query)) {
+          results.push({ type: 'Case Study', title: p.title, sub: p.tools.join(' · '), hash: `#/project/${p.id}` });
+        }
+      });
+
+      SERVICES.forEach((s) => {
+        const hay = `${s.title} ${s.badge} ${s.desc} ${s.items.join(' ')}`.toLowerCase();
+        if (hay.includes(query)) {
+          results.push({ type: 'Service', title: s.title, sub: activeCurrency === 'INR' ? s.priceINR : s.priceUSD, hash: '#/services' });
+        }
+      });
+
+      countEl.textContent = `${results.length} ${results.length === 1 ? 'match' : 'matches'}`;
+      if (results.length === 0) {
+        list.innerHTML = '<p class="text-xs text-slate-500 py-2">No direct match. Try "Power BI", "Website", "Python", or "Supabase".</p>';
+      } else {
+        list.innerHTML = results.map((r) => `
+          <a href="${r.hash}" class="search-hit w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 flex items-center justify-between gap-2 transition-colors">
+            <div>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">${r.title}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">${r.sub}</p>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-[10px] font-bold">${r.type}</span>
+          </a>
+        `).join('');
+        list.querySelectorAll('.search-hit').forEach((el) => {
+          el.addEventListener('click', () => box.classList.add('hidden'));
+        });
+      }
+      box.classList.remove('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const savedTheme = localStorage.getItem('arun_indigo_theme');
+        if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+      } catch (e) {}
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('arun_indigo_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        renderHeroChart(activeChartMode);
+      });
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.chart-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.chart-tab').forEach((t) => {
+            t.className = 'chart-tab px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400';
+          });
+          tab.className = 'chart-tab px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 text-white shadow-sm';
+          renderHeroChart(tab.dataset.mode);
+        });
+      });
+
+      const chatDrawer = document.getElementById('chatDrawer');
+      document.getElementById('toggleChatBtn').addEventListener('click', () => {
+        chatDrawer.classList.toggle('hidden');
+        if (!chatDrawer.classList.contains('hidden')) document.getElementById('chatInput').focus();
+      });
+      document.getElementById('openChatHeroBtn').addEventListener('click', () => {
+        chatDrawer.classList.remove('hidden');
+        document.getElementById('chatInput').focus();
+      });
+      document.getElementById('closeChatBtn').addEventListener('click', () => chatDrawer.classList.add('hidden'));
+      document.querySelectorAll('.chat-quick-btn').forEach((btn) => {
+        btn.addEventListener('click', () => sendChatMessage(btn.dataset.msg));
+      });
+      document.getElementById('chatMessages').addEventListener('click', (e) => {
+        const chip = e.target.closest('.chat-inline-chip');
+        if (chip && chip.dataset.msg) sendChatMessage(chip.dataset.msg);
+      });
+
+      const RESUME_PDF_FILE = 'arunkumar_resume_da2026.pdf';
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('.download-resume-btn')) {
+          const link = document.createElement('a');
+          link.href = RESUME_PDF_FILE;
+          link.download = RESUME_PDF_FILE;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        } else if (e.target.closest('.view-resume-btn')) {
+          window.open(RESUME_PDF_FILE, '_blank', 'noopener,noreferrer');
+        }
+      });
+
+      const searchInput = document.getElementById('siteSearchInput');
+      searchInput.addEventListener('input', (e) => runSiteSearch(e.target.value));
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        searchInput.value = '';
+        runSiteSearch('');
+      });
+      document.querySelectorAll('.search-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          searchInput.value = chip.dataset.query;
+          runSiteSearch(chip.dataset.query);
+        });
+      });
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-[#0E1525] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-500 transition-all';
+          });
+          btn.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-blue-600 to-violet-600 text-white transition-all';
+          renderWorkGrid();
+        });
+      });
+
+      document.querySelectorAll('.currency-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCurrency = btn.dataset.currency;
+          document.querySelectorAll('.currency-btn').forEach((b) => {
+            b.className = 'currency-btn px-4 py-1.5 rounded-full text-xs font-bold text-slate-600 dark:text-slate-400';
+          });
+          btn.className = 'currency-btn px-4 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-blue-600 to-violet-600 text-white shadow-sm';
+          renderServices();
+        });
+      });
+
+      const form = document.getElementById('projectForm');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitBtn');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        const formData = new FormData(form);
+        const name = formData.get('name') || 'there';
+        const pType = formData.get('project_type') || 'a freelance project';
+        const details = formData.get('details') || '';
+        const waText = encodeURIComponent(`Hi Arunkumar, I'm ${name}. I'm interested in ${pType}. Details: ${details}`);
+        document.getElementById('whatsappPrefillLink').href = `https://wa.me/917603800334?text=${waText}`;
+
+        const isLiveWeb = window.location.protocol === 'https:' && !window.location.hostname.includes('localhost');
+        let submittedToNetlify = false;
+
+        if (isLiveWeb) {
+          try {
+            const resp = await fetch('/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams(formData).toString()
+            });
+            if (resp.ok) submittedToNetlify = true;
+          } catch (err) {
+            submittedToNetlify = false;
+          }
+        }
+
+        document.getElementById('formSuccessTitle').textContent = submittedToNetlify
+          ? `Thanks, ${name}! Your inquiry has been sent.`
+          : `Thanks, ${name}! Your inquiry is ready.`;
+        document.getElementById('formSuccessMsg').textContent = submittedToNetlify
+          ? `I've received your ${pType} request and will reply within 24 hours.`
+          : `Once uploaded to Netlify, this form automatically saves inquiries to your free Netlify Forms inbox. You can also send your message right now via WhatsApp below.`;
+
+        document.getElementById('formSuccessBanner').classList.remove('hidden');
+        form.reset();
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+        lucide.createIcons();
+      });
+
+      renderHeroChart('sales');
+      renderHomeBlocks();
+      renderWorkGrid();
+      renderServices();
+      renderSkills();
+      renderFaqs();
+      attachSpotlightListeners();
+      window.addEventListener('hashchange', handleRoute);
+      handleRoute();
+    });
+  </script>
+</body>
+</html>
